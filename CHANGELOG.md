@@ -1,6 +1,6 @@
 # Changelog
 
-## Initial private draft
+## v1.0
 
 The rational tilt 83251/50000 and growth parameter 25099/25000 improve the earlier exponent 0.93464. The same proof tracks both the endpoint and the odd-input count.
 

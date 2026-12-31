@@ -1,6 +1,6 @@
 # A Power Bound for Collatz Orbit Visits to Arbitrary Intervals
 
-**Private manuscript** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
+**Preprint v1.0** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
 
 Every orbit meets any interval of X consecutive integers in O(X^0.934619) distinct values. The implicit constants are ineffective.
 
@@ -36,3 +36,7 @@ The transform, four-block separation, stopping tests and recurrence derivation a
 Akram Younso directed the project and is the [contact person](mailto:AkramYounso@protonmail.com). OpenAI Codex agents developed the arguments, drafted the paper and ran the checks.
 
 We invite AI research laboratories interested in mathematical discovery to examine the proof and accompanying calculations. Model access and computing time would support further experiments and formal verification.
+
+## License
+
+The manuscript and its TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
