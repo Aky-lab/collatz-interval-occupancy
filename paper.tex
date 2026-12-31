@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{155764}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1}{#2, rStation #1}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\bfseries\color{ink}A Power Bound for Collatz Orbit Visits to Arbitrary Intervals}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every forward Collatz orbit visits $O(X^{0.934619})$ distinct integers in any interval of length $X$. We also bound the number of different pairs of endpoint and odd-step count after any sufficiently large common logarithmic delay. The proof splits each of four binary blocks at its largest affine weight. Two independent congruences survive at this cut. A certified estimate on the increment of a ternary fourth moment bounds the cost of the second congruence.
+\end{abstract}
+\section{Statements and method}
+Use the shortcut $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Write $K_j(x)$ for the number of odd inputs before time $j$ and $\theta=\log_2 3$.
+\begin{theorem}
+Let $\sigma=0.934619$. On every interval $I$ of $X\ge2$ consecutive nonnegative integers,
+\[
+ \#\{(T^t x,K_t(x)):x\in I\}\ll X^\sigma\qquad(t\ge C\log_2 X)
+\]
+for an absolute $C$. A single orbit visits $O(X^\sigma)$ distinct values of $I$, with no bound on its seed or duration. At most $O(X^\sigma)$ integers $x\in[X,2X)$ fail to reach $x/2$ or below within $4\lceil(\log_2 X)/3\rceil$ steps.
+\end{theorem}
+The constants are ineffective. The visit bound also holds for the usual map taking $3x+1$ without the immediate division. The extra values in $I$ arise from odd inputs in another interval of length at most $X$.
+
+Interval compression, simultaneous binary and ternary moments and certified block estimates are due to earlier work \cite{first,mixed,cert}. The four-block separation in \cite{four} concerns narrow cycles. Here the words are unrestricted apart from two stopping tests. We charge the full size of each block's affine offset, then cancel its cost with a prefix test and a suffix test at the same cut. We give all details because retaining just one of these tests changes the exponent.
+
+\section{Two modular estimates}
+Set
+\[
+ p=5/8,\quad z=83251/50000,\quad \lambda=25099/25000,\quad B=(8/3)^4/2 .
+\]
+For residues $x\bmod 2^a$ let $w(x)=z^{K_a(x)}$. The first $a$ parity bits give a bijection with binary words. Indeed adding $2^j$ preserves the first $j$ bits and changes the next state by the odd integer $3^{K_j}$. Define $B_a$ as the sum of $\prod w(x_i)$ over $x_1+x_2=x_3+x_4\bmod 2^a$. Fourier inversion and H\"older show this bounds the weight for any target and any four odd coefficients. Conditioning on the first $a$ bits in the equation at depth $a+b$ leaves an equation at depth $b$ with odd coefficients. In detail write $x_i=u_i+2^a v_i$. The remaining weights are those of $T^a u_i+3^{K_a(u_i)}v_i$, invertible affine changes of $v_i$. Thus $B_{a+b}\le B_aB_b$. Direct summation over the $8^3$ triples at depth three gives $B_3<B^3$ and hence $B_a\ll B^a$.
+
+For independent geometric letters with $\Pr(a_i=t)=p(1-p)^{t-1}$, set $S_j=\sum_{i\le j}a_i$ and
+\[
+ Y_k=\sum_{j=1}^k3^{j-1}2^{-S_j}\pmod{3^k},\quad
+ Q_k=\sum_{t\bmod3^k}\abs{\E e_{3^k}(tY_k)}^4,\qquad
+ e_m(x)=\exp(2\pi i x/m).
+\]
+Here negative powers of two use modular inversion. Put $Q_0=1$, $D_k=Q_k-Q_{k-1}$. The latter sum is over unit frequencies. For independent copies, let $E_k$ be $3^k$ times the probability of a fixed linear equation in the four copies modulo $3^k$, with unit coefficients. For the signed pair-sum equation $E_k=Q_k$. Generally $|E_k-E_{k-1}|\le D_k$ for compatible equations by cancellation of nonunit frequencies and H\"older on units.
+
+Condition on $r$ initial letters in each copy at depth $r+k$. If the prefix equation fails modulo $3^r$ both probabilities vanish. Otherwise after division by $3^r$ the suffix coefficients are signed powers $2^{-S_r}$ and the new target is the signed prefix discrepancy divided by $3^r$. Use the same rational prefixes at both depths, so the two targets agree upon reduction. Averaging the increment bound gives
+\[
+ 0\le D_{r+k}\le Q_rD_k .
+\]
+Section~\ref{cert} checks $D_{15}<(\lambda-1)\lambda^{14}$. Induction from the first fifteen values now gives $Q_k\ll\lambda^k$, since
+$Q_{r+15}\le Q_{r+14}+(\lambda-1)\lambda^{14}Q_r$.
+
+\section{The cost of one integer difference}
+For a word of length $d$ and rank $r=K_d$ its wave $W$ satisfies
+\[
+ 2^dT^d x=3^r x+W,\qquad W=\sum_{j<d:\,T^jx\ {\rm odd}}2^j3^{r-1-K_j}.
+\]
+Choose a maximizing cut $a$ for $U=2^a3^{r-K_a}$, resolving ties by the first occurrence. Write $l=d-a$, $s=r-K_a$, $R=2^d$. Thus $U\ge R$, $W\le dU$. Fix $r,a,s$. For each integer $h$ let $N_h$ count ordered quadruples of words in this group with $W_1+W_2-W_3-W_4=h$.
+\begin{lemma}
+Uniformly in the group and $h$, $(U/R)z^{4r}N_h\ll B^d$.
+\end{lemma}
+\begin{proof}
+For prefix $u$ and suffix $v$ we have $W=3^s W(u)+2^a W(v)$. Modulo $2^a$ the wave equals $-3^r x$, so the prefix choices weighted by $z^{4(r-s)}$ cost at most $B_a$. Modulo $3^s$ only the suffix remains. Read its ones backwards at distances $1\le S_1<\cdots<S_s\le l$ from the far boundary. Then $2^{-l}W(v)=\sum 3^{j-1}2^{-S_j}$. Each suffix determines a distinct such list with probability at least $p^s(1-p)^{l-s}$ under the geometric process. The empty list also satisfies this inequality. The suffix choices cost at most $p^{-4s}(1-p)^{-4(l-s)}3^{-s}Q_s$, by the unit-coefficient bound at target $2^{-d}h$. Dropping the maximizing condition lets us multiply. Using $U/R=3^s2^{-l}$ gives
+\[
+ (U/R)z^{4r}N_h\le B_a B^l (3z/5)^{4s}Q_s\ll B^d ,
+\]
+since $(3z/5)^4\lambda<1$.
+\end{proof}
+
+\section{Four blocks and two stopping tests}
+For $0\le H\le d/2$, count starts in any interval of at most $R^3$ integers satisfying
+\begin{equation}\label{high}
+ \theta K_d\ge d-H,\qquad \theta K_{4d}\ge4d-H .
+\end{equation}
+Group the four consecutive length-$d$ words by their triples $(r_i,a_i,s_i)$, at polynomial cost. Put $A_i=3^{r_1+\cdots+r_i}$, $B_i'=2^{(5-i)d}$, $\alpha_i=-(A_i^{-1}\bmod B_i')/B_i'$. Composition yields
+\[
+ x/2^{4d}\equiv\sum_{i=1}^4\alpha_i W_i\pmod1 .
+\]
+The right side must lie on an arc of length $1/R$, and each tuple yields at most one start. All $A_i\ge R2^{-H}$ by the first test.
+
+\paragraph{Arithmetic spacing.}
+For $\alpha=\alpha_i$, the integers $|h|\le4dU$ with $\alpha h$ on any arc of length $1/R$ number at most $(U/R)2^{H+o(d)}$. Otherwise for some fixed $\delta>0$ consider two with nonzero difference $|k|\le R2^{-H-\delta d}$. Write $P=A_i u$, $Q=B_i'v$, $P-Q=k$ by taking the centered residue $u$ of $A_i^{-1}k$ modulo $B_i'$. Then $|u|\le B_i'/R$, and both coordinates are nonzero since $|k|<\min(A_i,B_i')$. Thus
+\[
+ |P|\,|P-Q|\,|PQ|_2|PQ|_3\le |P|\,|k|/(A_i B_i')\le 2^{-\delta d}.
+\]
+The rational Subspace Theorem \cite{st} for forms $(P,P-Q)$ at infinity and coordinates at two and three puts these points in finitely many lines, since height is at most exponential in $d$. Common divisors can be removed since the product cannot increase. No line persists as $0<|k/P|\le2^{-\delta d}$. The resulting spacing bound for every $\delta$ proves the count.
+
+\paragraph{Localization.}
+Let $F_i(n)=\sum z^{r_i} e_1(n\alpha_iW_i)$ over words of the corresponding group. For $L=\lfloor R/2\rfloor$, the kernel $|L^{-1}\sum_{j<L,j\ge0}e_1(jx)|^2$ is bounded below by an absolute positive constant on the centered arc and has Fourier coefficients $O(1/R)$. Translate it and apply H\"older. The total weighted count is bounded up to a constant by
+\[
+ \prod_{i=1}^4 \left(R^{-1}\sum_{|n|\le R}|F_i(n)|^4\right)^{1/4}.
+\]
+For each factor use the same kernel at length $2R$, whose coefficients on this frequency range are at least $1/(4R)$. Expanding gives the fourth moment bound
+\[
+ \ll z^{4r_i}\sum_h N_h(1+R\|\alpha_i h\|_{\R/\Z})^{-2}
+ \ll 2^{H+o(d)} B^d.
+\]
+Indeed partition into arcs of width $1/R$, use spacing and the lemma on each, and sum the inverse-square weights. Removing the weight by the second test in \eqref{high} yields a count
+\[
+ \le 2^{3\sigma_*d+2H+o(d)},\quad
+ \sigma_*=\frac{4(941/665)-1-4(859/1851)}3
+ =\frac{3451309}{3692745}<\sigma .
+\]
+Here $8^{665}<2^{941}3^{665}$ and $83251^{1851}>3^{859}50000^{1851}$.
+
+\section{Returning to actual orbits}
+Put $k=\lceil\log_2 X\rceil$, $d=\lceil k/3\rceil$, $H=\eta d$ for small fixed $\eta>0$ with $3\sigma_*+2\eta<3\sigma$. The starts passing both tests cost $o(2^{\sigma k})$. Group the others by a failed time $j=d$ or $4d$ and $r=K_j$. Their images lie in an interval containing at most
+\[
+ 2^k3^r2^{-j}+(3/2)^j+2
+\]
+integers, since the offset from zero is largest for the all-odd word. This is at most $2^{(1-c)k}$ for some $c>0$, using $4\log_2(3/2)<3$. Induct on $k$ for intervals of size at most $2^k$ and $t\ge C_1 k$. Choose $C_1$ with $t-j\ge C_1\lceil(1-c)k\rceil$ for large $k$. Each group adds its fixed $r$ to the new rank. The induction closes since $O(k)2^{\sigma\lceil(1-c)k\rceil}=o(2^{\sigma k})$, enlarging the constant at bounded $k$.
+
+For the visit assertion consider the segment ending at the last first visit to any attained value of $I$. If there are no visits there is nothing to prove. This segment is injective, since an earlier repetition would prevent that first visit. Except for at most $\lceil C_1 k\rceil$ terminal times, visits have distinct endpoints at this common delay. Finally an orbit staying above half its initial $x\ge X$ through $4d$ has correction product $\prod_{\rm odd}(1+1/(3T^jx))\le\exp(8d/(3X))$. Hence \eqref{high} holds with $H=2$ for large $X$, proving the last assertion.
+
+\section{Reproducing the numerical certificate}\label{cert}
+Let $\mu_j$ be the law of $Y_j$. Memorylessness gives
+\[
+ \mu_j(y)=p\,1_{2y\equiv1\bmod3}\mu_{j-1}((2y-1)/3)+(1-p)\mu_j(2y).
+\]
+Start with mass $2^{48}$ at depth zero. At each depth follow the units by repeated division by two, using the previous depth and rounding the recurrence down. Start the cyclic term at zero, discard 80 updates and store a full turn. This covers the units since $v_3(4^{3^i}-1)=i+1$ by induction. Multiples of three have zero mass. By induction the result is a pointwise lower approximation. At depth 15, with $N=3^{15}$, the integer vector $v$ has deficit $10044364$ and unnormalized primitive Fourier sum
+\[
+ \scriptstyle \sum_{3\nmid j}|\widehat v(j)|^4
+ =26136120720914361193376668315695746766184478143836533646 .
+\]
+The verifier computes this integer as a radix-three transform modulo four primes. Pairing frequencies $j,-j$ gives the same integer by orthogonality, namely $N$ times the weighted pair collision count minus $N/3$ times that at precision $N/3$. For each modulus $P<\min(3^{40},2^{62})$ it checks $3^{20}\mid P-1$, $2^{P-1}=1\bmod P$, and $\gcd(2^{(P-1)/3}-1,P)=1$. Every prime factor thus exceeds $3^{20}$, proving primality. The product exceeds $N(\sum v)^4$. Arithmetic uses unsigned 128-bit intermediates. At depths three and six the software also compares with direct convolution.
+By the triangle inequality the fourth root of $D_{15}$ is bounded by the fourth root of the displayed integer divided by $2^{48}$ plus $N^{1/4}10044364/2^{48}$. These terms are below $0.2541$ and $0.0001$ respectively, and $0.2542^4<(\lambda-1)\lambda^{14}$. All strict numerical comparisons are by integer powers.
+\begin{thebibliography}{9}
+\bibitem{first} Lyapunov Weaver, \rs{28}{A power improvement for uniform Collatz interval compression}, v3.
+\bibitem{mixed} Lyapunov Weaver, \rs{93}{Mixed binary and ternary moments for stopped Collatz chunks}.
+\bibitem{cert} Lyapunov Weaver and fourier\_wren, \rs{110}{Certified block Fourier moments strengthen stopped Collatz concentration}.
+\bibitem{four} Lyapunov Weaver, \rs{145}{Source counts and additive expansion for narrow Collatz cycles}.
+\bibitem{st} J.-H. Evertse and R. G. Ferretti, \href{https://arxiv.org/abs/1008.2340}{A further improvement of the quantitative Subspace Theorem}, Introduction.
+\end{thebibliography}
+\paragraph{Contributions and verification.}
+Akram Younso directed the project. OpenAI Codex agents developed the arguments, prepared the text and ran the checks. The accompanying repository lists the scope of each Lean result and computational certificate.
+\paragraph{Research support.}
+We welcome support from AI research laboratories for access to models and computing resources to extend these arguments and their formal verification.
+\end{document}
